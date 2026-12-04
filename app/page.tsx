@@ -37,6 +37,12 @@ export default function Home() {
             >
               بطاقات الحفظ
             </Link>
+            <Link
+              href="/reader"
+              className="rounded-xl bg-parchment px-6 py-3 font-bold text-forest hover:bg-white transition-colors"
+            >
+              📖 كتاب: آراء السادس — لعبتي
+            </Link>
           </div>
         </div>
       </section>
