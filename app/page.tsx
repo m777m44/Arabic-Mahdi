@@ -47,6 +47,31 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-5xl px-6 pb-4 pt-16">
+        <Link
+          href="/booklet"
+          className="group relative block overflow-hidden rounded-3xl bg-gradient-to-l from-forest to-forest-soft p-8 text-parchment shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all"
+        >
+          <div className="flex flex-wrap items-center gap-6">
+            <span className="text-5xl">📚</span>
+            <div className="flex-1 min-w-60">
+              <h3 className="font-amiri text-2xl font-bold group-hover:text-gold-soft transition-colors">
+                ملزمة الأدب والنصوص — أقسام مرتبة
+              </h3>
+              <p className="mt-2 text-parchment/75 leading-relaxed">
+                سبعة أقسام منسوخة من ملزمة (آراء السادس لعبتي): الأدب الحديث، الأجناس الوافدة،
+                مدرسة الإحياء، الموشّح، علي الشرقي، السيف والقلم، وحافظ إبراهيم — مع اختبارات
+                لكل قسم ورابط لصفحات الكتاب الأصلية.
+              </p>
+              <div className="mt-4 flex gap-3 text-sm">
+                <span className="rounded-full bg-gold/20 px-3 py-1 text-gold-soft">دراسة تفاعلية</span>
+                <span className="rounded-full bg-parchment/10 px-3 py-1 text-parchment/85">اختبار لكل قسم</span>
+              </div>
+            </div>
+          </div>
+        </Link>
+      </section>
+
       <section className="mx-auto max-w-5xl px-6 py-16">
         <h2 className="font-amiri text-3xl font-bold text-forest mb-2">المحاور الأربعة</h2>
         <div className="gold-underline w-28 mb-8" />

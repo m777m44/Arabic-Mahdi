@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 
 const TOTAL = 142;
@@ -9,8 +10,10 @@ const pageSrc = (n: number) => `${bp}/book/pages/p${String(n).padStart(3, "0")}.
 const thumbSrc = (n: number) => `${bp}/book/thumbs/p${String(n).padStart(3, "0")}.jpg`;
 
 export default function BookReader() {
-  const [reading, setReading] = useState(false);
-  const [page, setPage] = useState(1);
+  const search = useSearchParams();
+  const initialPage = Math.min(TOTAL, Math.max(1, Number(search.get("page")) || 1));
+  const [reading, setReading] = useState(initialPage > 1);
+  const [page, setPage] = useState(initialPage);
   const [dir, setDir] = useState(1);
   const [thumbs, setThumbs] = useState(false);
   const [zoom, setZoom] = useState(false);
