@@ -25,7 +25,12 @@ npm run dev
 ## البناء للإنتاج
 ```bash
 npm run build
-npm start
 ```
+
+## النشر
+- **Vercel**: اربط المستودع من Vercel واضغط Deploy مباشرة (بدون إعدادات إضافية).
+- **GitHub Pages**: النشر تلقائي عند كل تحديث لفرع `main` عبر سير العمل `.github/workflows/deploy-pages.yml`.
+  تأكد فقط أن الإعداد في **Settings → Pages → Source** هو **GitHub Actions**.
+  سيصبح الموقع متاحًا على: https://m777m44.github.io/Arabic-Mahdi/
 
 جميع النصوص الأدبية مخزنة حرفيًا في `data/content.ts`، والأسئلة في `data/questions.ts`.

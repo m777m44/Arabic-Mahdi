@@ -3,6 +3,10 @@ import QuizEngine from "@/components/QuizEngine";
 import { topics } from "@/data/content";
 import { getQuestions } from "@/data/questions";
 
+export function generateStaticParams() {
+  return topics.map((t) => ({ id: t.id }));
+}
+
 export default async function QuizPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const topic = topics.find((t) => t.id === id);
