@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import type { Topic, Vocab } from "@/data/content";
+import type { BookletBlock, Topic, Vocab } from "@/data/content";
 
 function VocabModal({ item, onClose }: { item: Vocab; onClose: () => void }) {
   return (
@@ -85,6 +85,106 @@ function PoemText({ poem, vocabulary }: { poem: string; vocabulary: Vocab[] }) {
   );
 }
 
+function BookletSection({ booklet }: { booklet: BookletBlock }) {
+  const [open, setOpen] = useState<number | null>(0);
+  const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+  return (
+    <section className="mt-10">
+      <div className="overflow-hidden rounded-2xl border border-gold/40 bg-gradient-to-b from-forest to-forest-soft text-parchment shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gold/25 bg-forest/60 px-8 py-5">
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold/20 text-2xl">📖</span>
+            <div>
+              <h2 className="font-amiri text-2xl font-bold text-gold-soft">من الملزمة</h2>
+              <p className="text-sm text-parchment/70">النص منقول حرفياً من ملزمة الأدب والنصوص</p>
+            </div>
+          </div>
+          <span className="rounded-full border border-gold/40 bg-gold/15 px-4 py-1 text-sm font-bold text-gold">
+            {booklet.pagesLabel}
+          </span>
+        </div>
+
+        <div className="px-8 py-6">
+          <ul className="space-y-3">
+            {booklet.points.map((p, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: 24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
+                className="flex gap-3 rounded-xl border border-parchment/10 bg-parchment/5 p-4 leading-loose text-parchment/90 hover:border-gold/30 transition-colors"
+              >
+                <span className="shrink-0 mt-1 grid h-6 w-6 place-items-center rounded-full bg-gold text-xs font-bold text-forest">
+                  {i + 1}
+                </span>
+                <span>{p}</span>
+              </motion.li>
+            ))}
+          </ul>
+
+          {booklet.qa && booklet.qa.length > 0 && (
+            <div className="mt-8">
+              <h3 className="font-amiri text-xl font-bold text-gold-soft mb-4">أسئلة الملزمة وأجوبتها</h3>
+              <div className="space-y-3">
+                {booklet.qa.map((item, i) => (
+                  <div key={i} className="rounded-xl border border-gold/25 bg-forest/40 overflow-hidden">
+                    <button
+                      onClick={() => setOpen(open === i ? null : i)}
+                      className="flex w-full items-center justify-between gap-3 px-5 py-4 text-right font-bold text-parchment hover:bg-gold/10 transition-colors"
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="text-gold">س{arabicNum(i + 1)}:</span>
+                        <span>{item.q}</span>
+                      </span>
+                      <motion.span
+                        animate={{ rotate: open === i ? 180 : 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="text-gold"
+                      >
+                        ▾
+                      </motion.span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {open === i && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          <p className="border-t border-gold/15 px-5 py-4 leading-loose text-parchment/85">
+                            <span className="font-bold text-gold">ج{arabicNum(i + 1)}: </span>
+                            {item.a}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href={`${bp}/reader?page=${booklet.page}`}
+              className="inline-flex items-center gap-2 rounded-xl border border-gold/50 px-5 py-3 font-bold text-gold-soft hover:bg-gold/15 transition-colors"
+            >
+              📚 عرض الصفحة في الكتاب
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function arabicNum(n: number): string {
+  return String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+}
+
 export default function StudyMode({ topic }: { topic: Topic }) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
@@ -158,6 +258,8 @@ export default function StudyMode({ topic }: { topic: Topic }) {
           </Link>
         </div>
       </div>
+
+      {topic.booklet && <BookletSection booklet={topic.booklet} />}
     </main>
   );
 }
